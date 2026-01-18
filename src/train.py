@@ -24,7 +24,7 @@ print(f"Using training data from: {train_data_path}")
 
 
 run_name = "20260118"
-experiment_name = "cat dog classifier exp 20260118"
+experiment_name = "cat dog classifier experiment 20260118"
 
 # End any active MLflow run
 if mlflow.active_run():
