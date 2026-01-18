@@ -1,0 +1,46 @@
+name: Train and Register Model
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  train-test-register:
+    runs-on: self-hosted
+
+    env:
+      TRAIN_DATA_PATH: D:\Automation_pipeline\20250610_mlops_experiment\sample_cata_dog
+      
+
+    steps:
+      # Step 1: Checkout CODE repository only
+      - name: Checkout code repository
+        uses: actions/checkout@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Step 2: Set up Conda environment
+      - name: Activate Conda environment
+        shell: cmd
+        run: |
+          @echo off
+          call C:\Users\Vivek.Sadarahalli\AppData\Local\anaconda3\condabin\conda.bat activate demo_training
+          python --version
+          pip --version
+
+      # Step 3: Sanity check dataset paths (NO COPY)
+      - name: Verify dataset paths exist
+        shell: cmd
+        run: |
+          if not exist "%TRAIN_DATA_PATH%" (
+            echo Training data path not found!
+            exit /b 1
+          )
+
+      # Step 4: Train the model
+      - name: Train the model
+        shell: cmd
+        run: |
+          call conda activate demo_training
+          python src/train.py --train_data "%TRAIN_DATA_PATH%"
